@@ -65,9 +65,9 @@ The columns most relevant to our question are:
   frameborder="0"
 ></iframe>
 
-Cooking time is heavily right-skewed: most recipes take under an hour, with the most common times around 20–40 minutes, while a small number take several hours. (We show recipes up to 3 hours, which covers about 93% of all recipes.)
+Here, we find that cooking time is heavily right-skewed. Most recipes take under an hour, with the most common times being around 20-40 minutes, and only a small number take several hours. We also opted to show only recipes up to 3 hours, which covers about 93% of recipes. This is because a small number of legitimate recipes (like marinated dishes) may take many hours, and including them would stretch the x-axis so much that the 20-40 minute range would be squished into a few bars. The longer recipes are still kept in the data, but they are not shown here.
 
-Average ratings are also very lopsided: about **57% of rated recipes average a perfect 5 stars**, and the overall mean is 4.63. Because ratings are bunched up near 5, even small differences between groups of recipes can be meaningful.
+Average ratings were also found to be very lopsided. About 57% of rated recipes have a perfect 5-star average, with an overall mean of 4.63. Because ratings appear to be very inflated, and are bunched up near 5, even small differences between groups of recipes can be meaningful.
 
 ### Bivariate Analysis
 
@@ -78,7 +78,7 @@ Average ratings are also very lopsided: about **57% of rated recipes average a p
   frameborder="0"
 ></iframe>
 
-Desserts have by far the most sugar (a median of 94% of daily value), followed by beverages, while main dishes, side dishes, and appetizers are much less sweet. This suggests nutrition alone can go a long way toward telling courses apart.
+As expected, desserts have by far the most sugar (a whopping median of 94% of daily value!), followed by beverages, while main dishes, side dishes, and appetizers are much less sweet. This suggests that, for our future prediction problem, nutrition alone can go a long way towards telling courses apart.
 
 <iframe
   src="assets/rating-healthy.html"
@@ -87,11 +87,11 @@ Desserts have by far the most sugar (a median of 94% of daily value), followed b
   frameborder="0"
 ></iframe>
 
-Recipes tagged "healthy" are slightly less likely to average a perfect 5 stars than other recipes (56% vs. 59%), and slightly more likely to have lower averages. We test whether this difference could be due to chance in the Hypothesis Testing section.
+Recipes that are tagged “healthy” are slightly less likely to average a perfect 5 stars than recipes without the tag (56% vs. 59%), and slightly more likely to have lower averages. Later, we test whether this difference could be due to chance in “Hypothesis Testing”.
 
 ### Interesting Aggregates
 
-Here is a summary of each course (medians unless noted):
+Below is a summary of each course (medians unless otherwise noted):
 
 | course | n_recipes | median_minutes | median_ingredients | median_sugar | median_protein | mean_avg_rating |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -101,9 +101,9 @@ Here is a summary of each course (medians unless noted):
 | appetizers | 5250 | 28 | 8 | 8 | 14 | 4.67 |
 | beverages | 4446 | 5 | 5 | 56 | 1 | 4.74 |
 
-The courses differ in clear ways: main dishes are high in protein and have the most ingredients, desserts are high in sugar, and beverages are quick (5 minutes) and simple. Beverages also have the highest average rating, while main dishes and desserts have the lowest.
+The courses differ in clear ways. Main dishes are high in protein and have the most ingredients, desserts are high in sugar, and beverages are often quick (5 minutes) and simple. Beverages are also rated the highest on average, while main dishes and desserts sit at the bottom.
 
-We also compared the mean average rating of recipes tagged "healthy" vs. not within each course:
+Within each course, we also compared the mean average rating of recipes tagged “healthy” vs. those without the tag:
 
 | course | not_tagged_healthy | tagged_healthy | difference |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ We also compared the mean average rating of recipes tagged "healthy" vs. not wit
 | appetizers | 4.677 | 4.655 | -0.022 |
 | beverages | 4.739 | 4.748 | 0.009 |
 
-The "healthy" rating gap is largest for desserts and main dishes, and disappears for beverages. In other words, people seem to rate healthy versions of indulgent dishes (like a lighter dessert) lower, but don't penalize healthy drinks.
+The “healthy” rating gap is largest for desserts and main dishes, and disappears for beverages. In other words, people seem to rate healthy versions of indulgent dishes (like dessert) lower, but don’t penalize healthy drinks.
 
 ---
 
