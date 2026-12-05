@@ -1,0 +1,5 @@
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+title: "What's on the Menu?"
+description: "Predicting a recipe's course from its ingredients and nutrition"
